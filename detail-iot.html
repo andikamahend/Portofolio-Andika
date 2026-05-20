@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Deteksi Kebocoran Gas - Andika Mahendra</title>
+    <style>
+        :root { --text-main: #ffffff; --text-muted: #94a3b8; --primary: #00f2fe; }
+
+        body {
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #020617, #172554);
+            background-size: 400% 400%; animation: gradientBG 15s ease infinite;
+            color: var(--text-main); font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0; padding: 0; line-height: 1.8; overflow-x: hidden;
+        }
+
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* --- CSS Header (Sama dengan Beranda) --- */
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); z-index: 1000; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; }
+        .logo { font-size: 1.8rem; font-weight: 800; color: var(--text-main); text-decoration: none; }
+        .logo span { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+        .nav-links a { color: var(--text-muted); text-decoration: none; margin-left: 30px; font-weight: 500; transition: all 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background-color: var(--primary); transition: width 0.3s ease; }
+        .nav-links a:hover { color: var(--text-main); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Container disesuaikan (margin atas ditambah) agar tidak tertutup Navbar */
+        .container { max-width: 1000px; margin: 120px auto 80px auto; padding: 0 5%; }
+
+        .back-btn { color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; margin-bottom: 25px; font-weight: 500; font-size: 1.05rem; transition: 0.3s; }
+        .back-btn:hover { color: var(--text-main); transform: translateX(-5px); }
+        .back-btn span { color: var(--primary); margin-right: 8px; font-size: 1.2rem; }
+
+        .page-title { font-size: 2.8rem; font-weight: 800; margin-bottom: 30px; line-height: 1.2; }
+
+        .slider-wrapper { position: relative; display: flex; align-items: center; width: 100%; margin-bottom: 40px; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05); }
+        .slider-container { width: 100%; overflow: hidden; }
+        .slider-track { display: flex; transition: transform 0.5s ease-in-out; width: 100%; }
+        .slide { flex: 0 0 100%; }
+        .image-placeholder { width: 100%; height: 450px; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 1.1rem; }
+        .slider-nav { background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(0, 242, 254, 0.5); color: var(--primary); font-size: 1.5rem; cursor: pointer; position: absolute; z-index: 10; width: 45px; height: 45px; border-radius: 50%; backdrop-filter: blur(5px); transition: 0.3s; display: flex; align-items: center; justify-content: center; }
+        .slider-nav:hover { background: var(--primary); color: #0f172a; transform: scale(1.1); }
+        .prev-btn { left: 20px; } .next-btn { right: 20px; }
+
+        .content-section h4 { color: var(--primary); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 20px; margin-bottom: 15px; font-size: 1.1rem; border-bottom: 1px solid rgba(0, 242, 254, 0.2); padding-bottom: 10px; display: inline-block; }
+        .content-section p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; text-align: justify; }
+        .content-section ul { color: var(--text-muted); padding-left: 20px; font-size: 1.1rem; }
+        .content-section li { margin-bottom: 12px; }
+
+        @media (max-width: 768px) { .page-title { font-size: 2rem; } .image-placeholder { height: 250px; } .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+    
+    <nav>
+        <a href="index.html" class="logo">Andika<span>.</span></a>
+        <div class="nav-links">
+            <a href="index.html#beranda">Beranda</a>
+            <a href="index.html#tentang">Tentang</a>
+            <a href="index.html#portofolio">Studi Kasus</a>
+            <a href="index.html#kontak">Kontak</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <a href="index.html#portofolio" class="back-btn"><span>&#8592;</span> Kembali ke Beranda</a>
+        
+        <h1 class="page-title">Sistem Deteksi Kebocoran Gas IoT</h1>
+        
+        <div class="slider-wrapper">
+            <button class="slider-nav prev-btn">&#10094;</button>
+            <div class="slider-container">
+                <div class="slider-track" id="detailSliderTrack">
+                    <div class="slide"><div class="image-placeholder">[Visual Hardware IoT ESP32]</div></div>
+                    <div class="slide"><div class="image-placeholder">[Visual Skema Rangkaian MQ-6]</div></div>
+                    <div class="slide"><div class="image-placeholder">[Visual Notifikasi Blynk & Email]</div></div>
+                </div>
+            </div>
+            <button class="slider-nav next-btn">&#10095;</button>
+        </div>
+        
+        <div class="content-section">
+            <h4>LATAR BELAKANG</h4>
+            <p>Pemantauan keamanan ruang berbasis IoT yang praktis dan efisien tanpa indikator merah yang rumit untuk meminimalisir kepanikan berlebih, dengan alur notifikasi yang terstruktur.</p>
+            <h4>PERAN & PROSES</h4>
+            <ul>
+                <li>Mengembangkan hardware menggunakan mikrokontroler ESP32 dan sensor gas MQ-6.</li>
+                <li>Mengatur alur sistem dengan indikator hijau (kondisi aman) dan kuning (kondisi peringatan).</li>
+                <li>Menambahkan fitur <i>push button</i> untuk mematikan <i>buzzer</i> secara manual langsung di lokasi.</li>
+            </ul>
+            <h4>HASIL AKHIR</h4>
+            <p>Notifikasi peringatan dan <i>history logging</i> terkirim langsung via email dan menggunakan aplikasi antarmuka Blynk (menggantikan bot Telegram) untuk pemantauan yang lebih mulus dan terdokumentasi.</p>
+        </div>
+    </div>
+
+    <script>
+        const track = document.getElementById('detailSliderTrack');
+        const slides = Array.from(track.children);
+        const nextButton = document.querySelector('.next-btn');
+        const prevButton = document.querySelector('.prev-btn');
+        let currentIndex = 0;
+
+        function updateSlider() { track.style.transform = `translateX(-${currentIndex * 100}%)`; }
+        nextButton.addEventListener('click', () => { currentIndex = currentIndex < slides.length - 1 ? currentIndex + 1 : 0; updateSlider(); });
+        prevButton.addEventListener('click', () => { currentIndex = currentIndex > 0 ? currentIndex - 1 : slides.length - 1; updateSlider(); });
+    </script>
+</body>
+</html>
